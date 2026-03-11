@@ -1,0 +1,25 @@
+stages:
+  - lint
+
+variables:
+  GO_VERSION: "1.24"
+  GOLANGCI_LINT_VERSION: "v2.11.3"
+
+lint:selectel:
+  stage: lint
+  image: golang:${GO_VERSION}
+  cache:
+    key: go-mod-${CI_COMMIT_REF_SLUG}
+    paths:
+      - ${GOPATH}/pkg/mod/
+  script:
+    - go mod download
+
+    # Установка golangci-lint
+    - go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@${GOLANGCI_LINT_VERSION}
+
+    # Сборка кастомного golangci-lint с selectel-linter плагином
+    - golangci-lint custom
+
+    # Запуск линтера — если есть ошибки, CI упадёт
+    - ./custom-gcl run ./...

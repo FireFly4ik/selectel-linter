@@ -1,0 +1,5 @@
+version: v2.11.3
+plugins:
+  - module: 'github.com/FireFly4ik/selectel-linter'
+    import: 'github.com/FireFly4ik/selectel-linter'
+    version: 'v0.1.0'

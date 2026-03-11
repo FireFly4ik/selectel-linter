@@ -1,0 +1,24 @@
+version: "2"
+linters:
+  default: none
+  enable:
+    - selectel_log
+
+  settings:
+    custom:
+      selectel_log:
+        type: module
+        original-url: github.com/FireFly4ik/selectel-linter
+        settings:
+          disable-upper-case: false # Отключить проверку на использование заглавных букв
+          disable-non-english: false # Отключить проверку на неанглийский язык
+          disable-sensitive-data: false # Отключить проверку на чувствительные данные
+          disable-default-sensitive-data: false # Отключить проверку на стандартные шаблоны чувствительных данных
+          custom-sensitive-data-patterns: # Добавить свои шаблоны для чувствительных данных
+            - "pssword"
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  uniq-by-line: false
+  fix: false # true для применения автоматических исправлений
